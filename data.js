@@ -35,10 +35,20 @@ const SPOT_UNLOCKS = [
   { level: 13, id: "planche", name: "Planche volante", emoji: "🛹", slot: "pieds" },
   { level: 14, id: "etoiles", name: "Pluie d'étoiles", emoji: "✨", slot: "effet" },
   { level: 15, id: "dore", name: "Spot tout en or", emoji: "🏅", slot: "peinture" },
+  { level: 16, id: "souliers", name: "Souliers magiques", emoji: "👟", slot: "souliers" },
+  { level: 17, id: "echarpe", name: "Écharpe douillette", emoji: "🧣", slot: "cou" },
+  { level: 18, id: "cheval", name: "Cheval robot", emoji: "🐴", slot: "monture" },
+  { level: 19, id: "baguette", name: "Baguette magique", emoji: "🪄", slot: "main" },
+  { level: 20, id: "auto", name: "Auto de course", emoji: "🚗", slot: "monture" },
+  { level: 21, id: "arcenciel", name: "Arc-en-ciel", emoji: "🌈", slot: "effet" },
+  { level: 22, id: "astronaute", name: "Casque d'astronaute", emoji: "🪐", slot: "tete" },
+  { level: 23, id: "chat", name: "Pixel, le chat-robot", emoji: "🐱", slot: "ami" },
+  { level: 24, id: "galaxie", name: "Spot galaxie", emoji: "🌌", slot: "peinture" },
+  { level: 25, id: "dragon", name: "Dragon robot", emoji: "🐉", slot: "monture" },
   // Accessoires spéciaux : gagnés avec une médaille, pas avec un niveau
   { medal: "halloween", id: "citrouille", name: "Chapeau citrouille", emoji: "🎃", slot: "tete" },
 ];
-const SPOT_SLOTS = { tete: "Sur la tête", yeux: "Sur les yeux", oreilles: "Sur les oreilles", cou: "Au cou", dos: "Dans le dos", pieds: "Aux pieds", ami: "Un ami", effet: "Effet magique", peinture: "Peinture" };
+const SPOT_SLOTS = { tete: "Sur la tête", yeux: "Sur les yeux", oreilles: "Sur les oreilles", cou: "Au cou", dos: "Dans le dos", main: "Dans la main", souliers: "Les souliers", pieds: "Pour voler", monture: "Pour voyager", ami: "Un ami", effet: "Effet magique", peinture: "Peinture" };
 
 // Médailles : gagnées en accomplissant des exploits. Chacune donne des points bonus.
 const MEDAL_BONUS = 20;
