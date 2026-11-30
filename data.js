@@ -146,51 +146,65 @@ function buildCharles() {
 }
 
 // ------------------------------------------------------------
-//  CLARA — 3e année (plan d'étude des semaines du 16 au 27 novembre ; ici, la semaine du 23)
+//  CLARA — 3e année (plan d'étude des semaines du 30 novembre au 11 décembre ; ici, la semaine du 30)
 //  Dimanche : tout le plan. Lundi à vendredi : lecture + révisions.
-//  Version de la semaine du 23 : évaluation de l'étape 1 (Tam Tam p. 7 à 18) mercredi 25.
+//  Évaluations : univers social le 1er, lecture le 2, angles et droites le 8,
+//  tâche complexe de maths le 9, sciences le 16.
 // ------------------------------------------------------------
 function buildClara() {
   const LECTURE = { type: "lecture", subject: "Français", emoji: "📚", title: "Lecture : 15 minutes du livre de mon choix",
     instructions: "Je lis 15 minutes dans le livre de mon choix. Je peux raconter à Spot ou à un parent ce que j'ai lu.", minutes: 15 };
+  const LECTURE_EVAL = Object.assign(copy(LECTURE), { title: "Lecture : 15 minutes (évaluation de lecture le 2 décembre)",
+    instructions: "Mercredi 2 décembre, j'ai une évaluation de lecture. Je lis 15 minutes, puis je raconte l'histoire à un parent : les personnages, le problème et la fin." });
   const voir = (v) => Object.assign(copy(v), { title: v.title + " (voir puis écrire)", mode: "voir" });
-  const L16 = C3_LISTES.find((l) => l.key === "1.6");
-  const VOCAB = { type: "mots", subject: "Vocabulaire", emoji: "🏆", title: "Liste 1.6 : Monsieur Champion", liste: "1.6", words: L16.mots, mode: "dicter" };
-  const AVOIR = { type: "conjug", subject: "Conjugaison", emoji: "🔤", title: "Conjuguer AVOIR au présent (cahier d'étude p. 27)", verbe: "avoir", temps: "present" };
-  const ETRE = { type: "conjug", subject: "Conjugaison", emoji: "🔤", title: "Conjuguer ÊTRE au présent (cahier d'étude p. 27)", verbe: "être", temps: "present" };
-  const ADD7 = { type: "tables", subject: "Maths", emoji: "➕", title: "Additions du 7 (Tam Tam p. 59)", op: "+", table: 7, count: 12, chrono: true };
-  const ADD8 = { type: "tables", subject: "Maths", emoji: "➕", title: "Additions du 8 (Tam Tam p. 59)", op: "+", table: 8, count: 12, chrono: true };
-  const NOMBRES = { type: "nombres", subject: "Maths", emoji: "🔢", title: "Lecture des nombres 0 à 750 (grille 2, page 3)", max: 750, count: 8 };
-  const SIGNATURE_NOMBRES = { type: "tache", subject: "Maths", emoji: "✍️", title: "Lire la grille 2 (page 3) à un parent et la faire signer",
-    instructions: "Je lis à voix haute les nombres de la grille 2, de 0 à 750 (page 3 du cartable Maison), à un parent, qui signe la page." };
-  const GRAMMAIRE = { type: "tache", subject: "Grammaire", emoji: "📖", title: "Lire les pages 14 à 16 du cahier de grammaire", instructions: "Je lis uniquement les pages 14, 15 et 16 de mon cahier de grammaire." };
-  const TAMTAM = { type: "tache", subject: "Maths", emoji: "📘", title: "Lire les pages 17 à 19 des savoirs Tam Tam", instructions: "Je lis les pages 17, 18 et 19 de mes savoirs Tam Tam." };
+  // Liste 2.1 : 29 mots, coupée en deux
+  const L21 = C3_LISTES.find((l) => l.key === "2.1");
+  const VOCAB_A = { type: "mots", subject: "Vocabulaire", emoji: "🪝", title: "Liste 2.1 : La lettre crochet (mots 1 à 15)", liste: "2.1", words: L21.mots.slice(0, 15), mode: "dicter" };
+  const VOCAB_B = { type: "mots", subject: "Vocabulaire", emoji: "🪝", title: "Liste 2.1 : La lettre crochet (mots 16 à 29)", liste: "2.1", words: L21.mots.slice(15), mode: "dicter" };
+  const VOCAB_TOUT = { type: "mots", subject: "Vocabulaire", emoji: "🪝", title: "Liste 2.1 : La lettre crochet (12 mots au hasard)", liste: "2.1", words: L21.mots, mode: "dicter", count: 12 };
+  const ALLER = { type: "conjug", subject: "Conjugaison", emoji: "🔤", title: "Conjuguer ALLER au présent (cahier d'étude p. 28)", verbe: "aller", temps: "present" };
+  const ADD = { type: "tables", subject: "Maths", emoji: "➕", title: "Additions du 0 au 10 mélangées (Tam Tam p. 59)", op: "+", table: 0, count: 15, chrono: true };
+  const NOMBRES = { type: "nombres", subject: "Maths", emoji: "🔢", title: "Lecture des nombres 0 à 1000 (grille 1, page 4)", max: 1000, count: 8 };
+  const SIGNATURE_NOMBRES = { type: "tache", subject: "Maths", emoji: "✍️", title: "Lire la grille 1 (page 4) à un parent et la faire signer",
+    instructions: "Je lis à voix haute les nombres de la grille 1, de 0 à 1000 (page 4 du cartable Maison), à un parent, qui signe la page." };
+  const GRAMMAIRE = { type: "tache", subject: "Grammaire", emoji: "📖", title: "Grammaire : lire les pages 33 à 36, réviser les pages 17 à 22",
+    instructions: "Je lis uniquement les pages 33 à 36 de mon cahier de grammaire, puis je révise les pages 17 à 22." };
+  const TAMTAM = { type: "tache", subject: "Maths", emoji: "📘", title: "Lire les pages 19 à 22 des savoirs Tam Tam", instructions: "Je lis les pages 19, 20, 21 et 22 de mes savoirs Tam Tam." };
+  const US = { type: "tache", subject: "Univers social", emoji: "🌍", title: "Univers social : les unités 8 à 10 (évaluation le 1er décembre)",
+    instructions: "Mardi 1er décembre, j'ai mon évaluation d'univers social. Je révise les unités 8, 9 et 10 et je redis à un parent ce que j'ai retenu." };
+  const SCIENCES = { type: "tache", subject: "Sciences", emoji: "🔬", title: "Sciences : l'unité 4",
+    instructions: "Je révise l'unité 4, selon ce qui a été vu en classe, et j'explique à un parent ce que j'ai retenu. Évaluation le 16 décembre." };
+  const CONTROLE = { type: "tache", subject: "Organisation", emoji: "✍️", title: "Correction et signature du contrôle du 27 novembre", instructions: "Je corrige mon contrôle du 27 novembre et je le fais signer par un parent." };
   const quiz = (debut) => Object.assign({ type: "quiz" }, copy(C3_QUIZ_MATHS.find((q) => q.title.startsWith(debut))));
-  const CARTESIEN = quiz("Quiz : le plan cartésien");
-  const ETAPE1_A = quiz("Quiz : la valeur de position"), ETAPE1_B = quiz("Quiz : les opérations"), ETAPE1_C = quiz("Quiz : les figures");
-
-  // Semaine du 23 : même plan, mais l'évaluation de l'étape 1 (Tam Tam p. 7 à 18) arrive mercredi 25
-  const ETAPE1_LIRE = { type: "tache", subject: "Maths", emoji: "📘", title: "Étape 1 : relire les pages 7 à 18 des savoirs Tam Tam",
-    instructions: "Mercredi 25 novembre, j'ai une évaluation de maths sur toute l'étape 1. Je relis les pages 7 à 18 de mes savoirs Tam Tam et je montre à un parent ce que je trouve difficile." };
-  const eval1 = (q, quand, sujet) => rev(q, { title: `Révision de l'étape 1 : ${sujet} (évaluation ${quand})` });
+  const ANGLES = quiz("Quiz : les angles et les droites"), POSITION = quiz("Quiz : la valeur de position"), CARTESIEN = quiz("Quiz : le plan cartésien");
+  const GRANDS = { type: "calcul", subject: "Maths", emoji: "➕", title: "Additions de grands nombres", op: "grands+", min: 100, max: 999, count: 5 };
+  const COMPARER = { type: "calcul", subject: "Maths", emoji: "⚖️", title: "Comparer des nombres", op: "comparer", min: 0, max: 1000, count: 8 };
+  const eval9 = (q, sujet) => rev(q, { title: `Révision : ${sujet} (évaluation le 9 décembre)` });
 
   const plan = {
-    lundi: [T(copy(LECTURE)), T(rev(VOCAB)), T(rev(AVOIR)), T(eval1(ETAPE1_B, "mercredi", "les opérations")),
-      T({ type: "calcul", subject: "Maths", emoji: "➕", title: "Révision de l'étape 1 : additions de grands nombres", op: "grands+", min: 100, max: 999, count: 5 })],
-    mardi: [T(copy(LECTURE)), T(rev(ETRE)), T(rev(ADD7)), T(eval1(ETAPE1_C, "demain !", "les figures et les angles")),
-      T({ type: "calcul", subject: "Maths", emoji: "➖", title: "Révision de l'étape 1 : soustractions de grands nombres", op: "grands-", min: 100, max: 999, count: 5 })],
-    mercredi: [T(copy(LECTURE)), T(rev(VOCAB)), T(rev(ADD8)), T(rev(NOMBRES))],
-    jeudi: [T(copy(LECTURE)), T(rev(AVOIR)), T(rev(ETRE)), T(rev(ADD7))],
-    vendredi: [T(copy(LECTURE)), T(rev(VOCAB)), T(rev(ADD8)), T(rev(NOMBRES))],
+    lundi: [T(copy(US)), T(copy(LECTURE)), T(voir(VOCAB_A)), T(copy(ALLER))],
+    mardi: [T(copy(LECTURE_EVAL)), T(rev(VOCAB_A)), T(rev(ADD)), T(copy(CONTROLE))],
+    mercredi: [T(copy(LECTURE)), T(voir(VOCAB_B)), T(rev(ALLER)), T(rev(NOMBRES))],
+    jeudi: [T(copy(LECTURE)), T(rev(VOCAB_B)), T(copy(SCIENCES)), T(eval9(COMPARER, "comparer des nombres"))],
+    vendredi: [T(copy(LECTURE)), T(rev(VOCAB_TOUT)), T(rev(ANGLES, { title: "Révision : les angles et les droites (évaluation le 8 décembre)" })),
+      T(eval9(GRANDS, "additions de grands nombres"))],
     samedi: [],
-    dimanche: [T(copy(LECTURE)), T(voir(VOCAB)), T(copy(AVOIR)), T(copy(ETRE)), T(copy(ADD7)), T(copy(ADD8)),
-      T(copy(NOMBRES)), T(copy(SIGNATURE_NOMBRES)), T(copy(GRAMMAIRE)), T(copy(TAMTAM)),
-      T(copy(ETAPE1_LIRE)), T(eval1(ETAPE1_A, "mercredi", "la valeur de position"))],
+    dimanche: [T(copy(LECTURE)), T(voir(VOCAB_A)), T(voir(VOCAB_B)), T(copy(ALLER)), T(copy(ADD)),
+      T(copy(NOMBRES)), T(copy(SIGNATURE_NOMBRES)), T(copy(GRAMMAIRE)), T(copy(TAMTAM)), T(copy(SCIENCES)),
+      T(rev(ANGLES, { title: "Révision : les angles et les droites (évaluation le 8 décembre)" })),
+      T(eval9(POSITION, "la valeur de position")), T(eval9(CARTESIEN, "le plan cartésien"))],
   };
   const L14 = C3_LISTES.find((l) => l.key === "1.4");
   const L15 = C3_LISTES.find((l) => l.key === "1.5");
+  const L16 = C3_LISTES.find((l) => l.key === "1.6");
   const library = [
-    copy(LECTURE), copy(VOCAB), copy(AVOIR), copy(ETRE), copy(ADD7), copy(ADD8), copy(NOMBRES), copy(ETAPE1_C),
+    copy(LECTURE), copy(VOCAB_A), copy(VOCAB_B), copy(VOCAB_TOUT), copy(ALLER), copy(ADD), copy(NOMBRES),
+    { type: "mots", subject: "Vocabulaire", emoji: "🏆", title: "Liste 1.6 : Monsieur Champion", liste: "1.6", words: L16.mots, mode: "dicter" },
+    { type: "conjug", subject: "Conjugaison", emoji: "🔤", title: "Conjuguer AVOIR au présent (cahier d'étude p. 27)", verbe: "avoir", temps: "present" },
+    { type: "conjug", subject: "Conjugaison", emoji: "🔤", title: "Conjuguer ÊTRE au présent (cahier d'étude p. 27)", verbe: "être", temps: "present" },
+    { type: "tables", subject: "Maths", emoji: "➕", title: "Additions du 7 (Tam Tam p. 59)", op: "+", table: 7, count: 12, chrono: true },
+    { type: "tables", subject: "Maths", emoji: "➕", title: "Additions du 8 (Tam Tam p. 59)", op: "+", table: 8, count: 12, chrono: true },
+    { type: "nombres", subject: "Maths", emoji: "🔢", title: "Lecture des nombres 0 à 750 (grille 2, page 3)", max: 750, count: 8 },
     { type: "mots", subject: "Vocabulaire", emoji: "🏠", title: "Liste 1.5 : La maison de Rosie", liste: "1.5", words: L15.mots, mode: "dicter" },
     { type: "conjug", subject: "Conjugaison", emoji: "🔤", title: "Conjuguer AIMER au présent (cahier d'étude p. 26)", verbe: "aimer", temps: "present" },
     { type: "conjug", subject: "Conjugaison", emoji: "🔤", title: "Conjuguer FINIR au présent (cahier d'étude p. 27)", verbe: "finir", temps: "present" },
@@ -215,7 +229,7 @@ function buildClara() {
    .concat(C3_QUIZ_MATHS.map((q) => Object.assign({ type: "quiz" }, q)));
 
   return {
-    id: "clara", name: "Clara", grade: 3, gradeLabel: "3e année", gender: "f", planEdition: "2026-11-23",
+    id: "clara", name: "Clara", grade: 3, gradeLabel: "3e année", gender: "f", planEdition: "2026-11-30",
     spot: { body: "#5b8def", lunettes: "#8b5cf6" },
     settings: copy(BASE_SETTINGS), plan, library,
     progress: { points: 0, completed: {}, weekStart: null, history: [], medals: {}, stats: {} },
