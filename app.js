@@ -238,13 +238,41 @@ const SPOT_PARTS = {
     <rect x="6" y="14" width="28" height="14" rx="6" fill="#9ca3af"/><rect x="9" y="26" width="5" height="10" rx="2" fill="#6b7280"/><rect x="26" y="26" width="5" height="10" rx="2" fill="#6b7280"/>
     <rect x="22" y="2" width="17" height="15" rx="5" fill="#cbd5e1"/><rect x="24" y="-1" width="5" height="7" rx="2" fill="#6b7280"/><circle cx="33" cy="8" r="2.4" fill="#0ea5e9"/><rect x="37" y="11" width="4" height="3" rx="1.5" fill="#374151"/></g>`,
   etoiles: [[18, 30, 7, 0], [170, 34, 6, .5], [12, 110, 5, 1], [176, 104, 7, .3], [30, 70, 4, .8]].map((a) => sparkle(...a)).join(""),
+  souliers: `<g fill="#a855f7"><path d="M60 176 h24 v9 q0 4 -4 4 h-22 q-8 0 -8 -5 q0 -4 10 -8 z"/><path d="M128 176 h-24 v9 q0 4 4 4 h22 q8 0 8 -5 q0 -4 -10 -8 z"/></g><g fill="#fde047"><rect x="53" y="186" width="31" height="3" rx="1.5"/><rect x="104" y="186" width="31" height="3" rx="1.5"/></g><g fill="#f5d0fe" stroke="#a855f7" stroke-width="1.5"><path d="M68 178 q-14 -18 -22 -8 q7 1 5 5 q6 4 17 3 z"/><path d="M120 178 q14 -18 22 -8 q-7 1 -5 5 q-6 4 -17 3 z"/></g>${sparkle(36, 176, 6, 0)}${sparkle(152, 176, 6, .7)}`,
+  echarpe: `<rect x="66" y="122" width="56" height="13" rx="6.5" fill="#ef4444"/><path d="M106 130 h16 v28 h-16 z" fill="#ef4444"/><g fill="#fff"><rect x="76" y="122" width="7" height="13"/><rect x="94" y="122" width="7" height="13"/><rect x="106" y="138" width="16" height="5"/><rect x="106" y="148" width="16" height="5"/></g>`,
+  baguette: `<line x1="130" y1="156" x2="158" y2="122" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/><circle cx="131" cy="155" r="7" fill="#cbd5e1"/>${sparkle(160, 118, 13, 0)}${sparkle(172, 138, 5, .5)}${sparkle(142, 108, 5, 1)}`,
+  arcenciel: ["#ef4444", "#f97316", "#facc15", "#22c55e", "#3b82f6", "#8b5cf6"].map((c, i) => `<path d="M${5 + i * 6} 152 A${89 - i * 6} ${110 - i * 6} 0 0 1 ${183 - i * 6} 152" stroke="${c}" stroke-width="6" fill="none" opacity=".85"/>`).join("") + `<g fill="#fff" stroke="#dbeafe" stroke-width="1.5"><ellipse cx="20" cy="154" rx="20" ry="9"/><ellipse cx="168" cy="154" rx="20" ry="9"/></g>`,
+  astronaute: `<circle cx="94" cy="80" r="66" fill="#bae6fd" fill-opacity=".22" stroke="#e2e8f0" stroke-width="7"/><path d="M50 50 q12 -20 32 -26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="148" cy="118" r="6" fill="#ef4444"/>`,
+  chat: `<g transform="translate(146 148)"><path d="M7 30 q-9 -6 -5 -18" stroke="#f59e0b" stroke-width="3.5" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-12 7 30;12 7 30;-12 7 30" dur="1.4s" repeatCount="indefinite"/></path>
+    <rect x="6" y="18" width="26" height="15" rx="7" fill="#fbbf24"/><rect x="8" y="30" width="5" height="8" rx="2" fill="#d97706"/><rect x="25" y="30" width="5" height="8" rx="2" fill="#d97706"/>
+    <path d="M18 9 l1 -9 l7 6 z M39 9 l-1 -9 l-7 6 z" fill="#f59e0b"/><rect x="17" y="4" width="23" height="18" rx="7" fill="#fbbf24"/><circle cx="24" cy="12" r="2.4" fill="#16a34a"/><circle cx="33" cy="12" r="2.4" fill="#16a34a"/><path d="M27 16 h3 l-1.5 2 z" fill="#be185d"/></g>`,
 };
-function spotSVG(mood = "happy", extraClass = "", profile = null) {
+// Montures : Spot rapetisse et monte dessus. derriere : dessinée avant Spot ; devant : après (Spot est assis dedans)
+const SPOT_MONTURES = {
+  cheval: { x: 70, y: 14, derriere: `<path d="M34 130 q-18 2 -20 30" stroke="#7c3aed" stroke-width="8" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-5 34 130;6 34 130;-5 34 130" dur="1.2s" repeatCount="indefinite"/></path>
+    <g fill="#64748b"><rect x="36" y="146" width="11" height="36" rx="4"/><rect x="54" y="146" width="11" height="36" rx="4"/><rect x="86" y="146" width="11" height="36" rx="4"/><rect x="104" y="146" width="11" height="36" rx="4"/></g><g fill="#1f2937"><rect x="34" y="178" width="15" height="8" rx="3"/><rect x="52" y="178" width="15" height="8" rx="3"/><rect x="84" y="178" width="15" height="8" rx="3"/><rect x="102" y="178" width="15" height="8" rx="3"/></g>
+    <path d="M100 134 L116 92 L134 98 L122 142 z" fill="#94a3b8"/><rect x="28" y="120" width="96" height="36" rx="17" fill="#94a3b8"/>
+    <path d="M114 84 q-12 20 -10 38" stroke="#7c3aed" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M118 82 l3 -13 l8 11 z" fill="#64748b"/><rect x="113" y="80" width="38" height="25" rx="10" fill="#cbd5e1"/><circle cx="129" cy="89" r="4" fill="#0ea5e9"/><circle cx="145" cy="97" r="2" fill="#475569"/>
+    <path d="M52 119 h40 v18 q0 8 -8 8 h-24 q-8 0 -8 -8 z" fill="#ef4444"/><circle cx="36" cy="138" r="3" fill="#475569"/><circle cx="112" cy="140" r="3" fill="#475569"/>` },
+  auto: { x: 76, y: 22, derriere: `<path d="M34 120 h84 v14 h-84 z" fill="#7f1d1d"/>`, devant: `<path d="M112 120 l14 -24" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M6 136 q0 -16 18 -18 h92 q26 2 34 22 v14 q0 8 -8 8 h-128 q-8 0 -8 -8 z" fill="#ef4444"/><path d="M6 142 h143 v6 h-143 z" fill="#fff"/><path d="M4 120 h22 v-10 h-22 z" fill="#1f2937"/><circle cx="144" cy="136" r="6" fill="#fde047"/><circle cx="80" cy="140" r="13" fill="#fff"/><text x="80" y="146" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">1</text>
+    ${[36, 118].map((cx) => `<circle cx="${cx}" cy="166" r="18" fill="#1f2937"/><g><circle cx="${cx}" cy="166" r="9" fill="#cbd5e1"/><path d="M${cx - 9} 166 h18 M${cx} 157 v18" stroke="#64748b" stroke-width="3"/><animateTransform attributeName="transform" type="rotate" from="0 ${cx} 166" to="360 ${cx} 166" dur="1.2s" repeatCount="indefinite"/></g>`).join("")}` },
+  dragon: { x: 70, y: 14, derriere: `<path d="M34 144 q-30 4 -30 -24 l-4 -2 l10 -10 l6 12 l-5 2 q4 16 24 12 z" fill="#16a34a"/>
+    <path d="M44 128 Q6 112 10 66 Q24 84 34 80 Q38 98 52 100 Q56 112 66 120 z" fill="#86efac" stroke="#15803d" stroke-width="3"/><path d="M100 128 Q122 100 146 50 Q148 76 140 84 z" fill="#86efac" stroke="#15803d" stroke-width="3"/>
+    <g fill="#15803d"><rect x="40" y="152" width="18" height="30" rx="6"/><rect x="92" y="152" width="18" height="30" rx="6"/></g><g fill="#fde68a"><circle cx="43" cy="182" r="4"/><circle cx="51" cy="182" r="4"/><circle cx="95" cy="182" r="4"/><circle cx="103" cy="182" r="4"/></g>
+    <path d="M98 136 L114 98 L132 102 L122 146 z" fill="#22c55e"/><rect x="26" y="120" width="98" height="42" rx="20" fill="#22c55e"/><path d="M40 150 h68 q-4 12 -34 12 q-30 0 -34 -12 z" fill="#bbf7d0"/>
+    <path d="M116 86 l2 -14 l7 12 z M128 84 l5 -13 l4 13 z" fill="#fde68a"/><rect x="111" y="84" width="38" height="26" rx="11" fill="#22c55e"/><circle cx="127" cy="93" r="4.5" fill="#fff"/><circle cx="128" cy="93" r="2.2" fill="#1f2937"/><circle cx="144" cy="100" r="2" fill="#14532d"/>
+    <path d="M149 102 q12 -6 24 2 q-8 2 -6 6 q-10 2 -18 -3 z" fill="#f97316"><animate attributeName="opacity" values="1;.3;1" dur=".8s" repeatCount="indefinite"/></path>` },
+};
+// opts.monture = false : Spot seul (ex. : exercice des relations spatiales)
+function spotSVG(mood = "happy", extraClass = "", profile = null, opts = {}) {
   const p = profile || P() || { spot: { body: "#5b8def", lunettes: "" }, progress: { points: 0 } };
   const level = levelOf(p.progress.points);
   const has = (id) => SPOT_UNLOCKS.some((u) => u.id === id && u.level <= level);
   const part = (slot) => SPOT_PARTS[wornIn(p, slot)] || "";
-  const body = wornIn(p, "peinture") === "dore" ? "#f5c542" : p.spot.body || "#5b8def", dark = shade(body, -0.3), light = "#dce8ff", screen = "#1c2540";
+  const peinture = wornIn(p, "peinture"), uni = { dore: "#f5c542", galaxie: "#6d28d9" }[peinture] || p.spot.body || "#5b8def";
+  const body = peinture === "galaxie" ? "url(#spotGalaxie)" : uni, dark = shade(uni, -0.3), light = "#dce8ff", screen = "#1c2540";
+  const monture = opts.monture === false ? null : SPOT_MONTURES[wornIn(p, "monture")];
   let eyes, mouth;
   if (mood === "think") {
     eyes = `<circle cx="78" cy="78" r="7" fill="#7cf1ff"/><circle cx="110" cy="78" r="7" fill="#7cf1ff"/>`;
@@ -266,7 +294,9 @@ function spotSVG(mood = "happy", extraClass = "", profile = null) {
   const lun = wornIn(p, "yeux") === "soleil" ? "" : p.spot.lunettes;
   const lunettes = lun ? `<g fill="none" stroke="${lun}" stroke-width="4"><rect x="63" y="67" width="30" height="22" rx="9" fill="${lun}" fill-opacity=".15"/><rect x="95" y="67" width="30" height="22" rx="9" fill="${lun}" fill-opacity=".15"/><line x1="93" y1="76" x2="95" y2="76"/><line x1="48" y1="74" x2="63" y2="76"/><line x1="125" y1="76" x2="140" y2="74"/></g>` : "";
   return `<svg class="spot-svg ${extraClass}" viewBox="0 0 188 190" xmlns="http://www.w3.org/2000/svg" aria-label="Spot le robot">
-    ${part("effet")}${part("dos")}${antenne}
+    ${peinture === "galaxie" ? `<defs><linearGradient id="spotGalaxie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>` : ""}
+    ${part("effet")}${monture ? monture.derriere + `<g transform="translate(${monture.x} ${monture.y}) scale(.6) translate(-94 0)">` : "<g>"}
+    ${part("dos")}${antenne}
     <rect x="48" y="40" width="92" height="84" rx="22" fill="${body}"/>
     <rect x="58" y="54" width="72" height="60" rx="14" fill="${screen}"/>
     <g class="spot-eyes">${eyes}</g>${mouth}${part("yeux")}${lunettes}
@@ -277,7 +307,8 @@ function spotSVG(mood = "happy", extraClass = "", profile = null) {
     <circle cx="94" cy="152" r="9" fill="${light}"/><circle cx="94" cy="152" r="4" fill="${mood === "party" ? "#22c55e" : "#f59e0b"}"/>
     ${part("cou")}${wornIn(p, "pieds") === "fusee" ? part("pieds") : ""}
     <rect x="64" y="170" width="18" height="14" rx="6" fill="${dark}"/><rect x="106" y="170" width="18" height="14" rx="6" fill="${dark}"/>
-    ${wornIn(p, "pieds") === "planche" ? part("pieds") : ""}${part("ami")}
+    ${part("souliers")}${wornIn(p, "pieds") === "planche" && !monture ? part("pieds") : ""}${part("main")}
+    </g>${monture ? monture.devant || "" : ""}${opts.monture === false ? "" : part("ami")}
   </svg>`;
 }
 function shade(hex, amt) {
@@ -471,7 +502,7 @@ function renderExercise() {
     <div class="exercise">
       <div class="row" style="justify-content:space-between;align-items:flex-start">
         <div><h2>${t.emoji || TYPE_EMOJI[t.type]} ${esc(t.title)}</h2><div class="sub">${esc(t.subject || "")}</div></div>
-        <div style="width:90px;height:90px;flex:0 0 auto">${spotSVG(mood)}</div>
+        <div class="spot-coin">${spotSVG(mood)}</div>
       </div>
       ${body}
       <div class="actions"><button class="ghost small" data-action="go" data-screen="home">⬅️ Abandonner pour l'instant</button></div>
@@ -1017,7 +1048,7 @@ function newSpatialQuestion() {
 function sceneHTML(ballRel, zones) {
   const ball = (rel) => { const p = SPATIAL_POS[rel]; return `<div class="ball" style="left:${p.x}%;top:${p.y}%;z-index:${p.z}">⚽</div>`; };
   const zoneEls = zones ? SPATIAL.map((r) => { const p = SPATIAL_POS[r]; let cls = ex.lastZone === r ? ex.feedbackKind : ""; if (ex.showAnswer && r === ex.rel) cls = "ok"; return `<button class="zone ${cls}" data-action="zone" data-rel="${r}" style="left:${p.x}%;top:${p.y}%;z-index:3"></button>`; }).join("") : "";
-  return `<div class="scene"><div class="ladder">🪜</div><div class="spot-mini">${spotSVG("happy")}</div><div class="table"><div class="top"></div><div class="leg l"></div><div class="leg r"></div></div>${ballRel ? ball(ballRel) : ""}${zoneEls}</div>`;
+  return `<div class="scene"><div class="ladder">🪜</div><div class="spot-mini">${spotSVG("happy", "", null, { monture: false })}</div><div class="table"><div class="top"></div><div class="leg l"></div><div class="leg r"></div></div>${ballRel ? ball(ballRel) : ""}${zoneEls}</div>`;
 }
 function exSpatial() {
   const head = `<div class="counter">Question ${ex.step + 1} / ${ex.count}</div><div class="question text">${esc(ex.q)}</div>
