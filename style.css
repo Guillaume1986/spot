@@ -103,6 +103,8 @@ label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: .95rem;
   .spot-stage { grid-template-columns: 1fr; justify-items: center; text-align: center; }
 }
 .spot-svg { width: 170px; height: 170px; }
+.spot-coin { width: 100px; height: 100px; flex: 0 0 auto; }
+.spot-coin .spot-svg { width: 100%; height: 100%; }
 .spot-svg.bounce { animation: bounce 1.2s ease-in-out infinite; }
 .spot-svg.wiggle { animation: wiggle .5s ease-in-out 3; }
 @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
