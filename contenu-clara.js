@@ -218,6 +218,16 @@ const C3_QUIZ_GRAMMAIRE = [
 
 // ---------- Quiz de maths (savoirs Tam Tam) ----------
 const C3_QUIZ_MATHS = [
+  { title: "Quiz : les angles et les droites", subject: "Maths", emoji: "📐", questions: [
+    { img: "∟", q: "Cet angle est…", choices: ["droit", "aigu", "obtus"], answer: 0 },
+    { q: "Un angle plus petit qu'un angle droit est…", choices: ["obtus", "aigu", "droit"], answer: 1 },
+    { q: "Un angle plus grand qu'un angle droit est…", choices: ["aigu", "droit", "obtus"], answer: 2 },
+    { q: "Le coin d'une feuille de papier forme un angle…", choices: ["droit", "aigu", "obtus"], answer: 0 },
+    { img: "∥", q: "Ces droites sont…", choices: ["perpendiculaires", "parallèles"], answer: 1 },
+    { img: "⊥", q: "Ces droites sont…", choices: ["perpendiculaires", "parallèles"], answer: 0 },
+    { q: "Des droites parallèles…", choices: ["ne se rencontrent jamais", "se croisent en formant un angle droit", "se croisent toujours"], answer: 0 },
+    { q: "Des droites perpendiculaires se croisent en formant…", choices: ["des angles aigus", "des angles droits", "des angles obtus"], answer: 1 },
+  ] },
   { title: "Quiz : le plan cartésien", subject: "Maths", emoji: "🗺️", questions: [
     { q: "Dans le couple (3, 5), le premier nombre se lit sur…", choices: ["l'axe horizontal (de gauche à droite)", "l'axe vertical (de bas en haut)"], answer: 0 },
     { q: "Dans le couple (3, 5), le deuxième nombre se lit sur…", choices: ["l'axe horizontal (de gauche à droite)", "l'axe vertical (de bas en haut)"], answer: 1 },
