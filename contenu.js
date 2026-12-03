@@ -154,7 +154,7 @@ const SONS = [
 const TEMPETE_DEFAUT = {
   rose: ["a", "e", "i", "o", "u", "y", "é", "è", "ê", "ë"],                                // voyelles
   bleu: ["l", "m", "s", "r", "f", "n", "j", "p", "b", "t", "d", "c", "k", "q", "g", "v"],  // consonnes
-  jaune: ["un", "ch", "ou", "in", "on", "an", "en", "au", "eau", "qu", "oi", "ai", "ei", "eu"],  // sons amoureux
+  jaune: ["un", "ch", "ou", "in", "on", "an", "en", "au", "eau", "qu", "oi", "ai", "ei", "eu", "am", "em", "om", "im"],  // sons amoureux
 };
 const TEMPETE_REPERES = {
   a: "ami", e: "le", i: "île", o: "olive", u: "une", y: "pyjama", é: "école", è: "mère", ê: "forêt", ë: "Noël",
