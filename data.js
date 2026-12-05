@@ -96,9 +96,9 @@ const copy = (o) => JSON.parse(JSON.stringify(o));
 const rev = (o, extra = {}) => Object.assign(copy(o), { title: "Révision : " + o.title }, extra);
 
 // ------------------------------------------------------------
-//  CHARLES — 1re année (plan d'étude semaine 13, 30 novembre)
-//  Reçu le mercredi 2 décembre, cases déjà faites sur papier : la semaine devient de la révision.
-//  Nouveauté : le calendrier de l'avent de lecture, tous les jours de décembre (samedi compris).
+//  CHARLES — 1re année (plan d'étude semaine 14, 7 décembre)
+//  Dimanche : tout le plan (pages des cahiers comprises). Lundi à vendredi : petits livres + révisions.
+//  Le calendrier de l'avent de lecture continue tous les jours de décembre (samedi compris).
 // ------------------------------------------------------------
 function buildCharles() {
   const LIVRES = { type: "lecture", subject: "Français", emoji: "📗", title: "Petits livres (reliure verte)",
@@ -106,29 +106,32 @@ function buildCharles() {
   const AVENT = { type: "tache", subject: "Français", emoji: "🎄", title: "Le défi du jour de mon calendrier de l'avent de lecture",
     instructions: "J'ouvre la case du jour de mon calendrier de l'avent de lecture et je relève le défi avec mon parent." };
   const TEMPETE = { type: "tempete", subject: "Français", emoji: "🌪️", title: "Tempête de sons", rose: TEMPETE_DEFAUT.rose, bleu: TEMPETE_DEFAUT.bleu, jaune: TEMPETE_DEFAUT.jaune };
-  const GRILLE59 = { type: "grille", subject: "Maths", emoji: "🔢", title: "Je reconnais les nombres de 0 à 59 (cahier blanc p. 8)", max: 59, count: 8 };
-  const NOMBRES50 = { type: "calcul", subject: "Maths", emoji: "⚖️", title: "Les nombres de 0 à 50 : plus petit, plus grand (Numérik p. 13)", op: "comparer", min: 0, max: 50, count: 8 };
-  const SON_D = { type: "son", subject: "Français", emoji: "🔊", title: "Le son d", son: "d" };
-  const SON_AU = { type: "son", subject: "Français", emoji: "🔊", title: "Le son au / eau", son: "au" };
-  const CALLI_G = { type: "calligraphie", subject: "Français", emoji: "✍️", title: "Calligraphie : la lettre g (page 21)", lettre: "g" };
-  const CALLI_V = { type: "calligraphie", subject: "Français", emoji: "✍️", title: "Calligraphie : la lettre v (page 22)", lettre: "v" };
+  const GRILLE59 = { type: "grille", subject: "Maths", emoji: "🔢", title: "Les nombres de 0 à 59 : les 6 premières rangées de la grille (cahier blanc p. 2)", max: 59, count: 8 };
+  const EQUIV = { type: "calcul", subject: "Maths", emoji: "🟰", title: "Les expressions équivalentes (Numérik p. 10)", op: "equiv", min: 2, max: 10, count: 8 };
+  const SON_C = { type: "son", subject: "Français", emoji: "🔊", title: "Le son c", son: "c" };
+  const SON_K = { type: "son", subject: "Français", emoji: "🔊", title: "Le son k", son: "k" };
+  const SON_QU = { type: "son", subject: "Français", emoji: "🔊", title: "Le son qu", son: "qu" };
+  const CALLI_H = { type: "calligraphie", subject: "Français", emoji: "✍️", title: "Calligraphie : la lettre h (page 23)", lettre: "h" };
+  const CALLI_X = { type: "calligraphie", subject: "Français", emoji: "✍️", title: "Calligraphie : la lettre x (page 26)", lettre: "x" };
   // Pas de mots-étiquettes dans ce plan ; on garde une petite révision le jeudi
   const ETIQ_TOUS = { type: "etiquettes", subject: "Français", emoji: "🏷️", title: "Tous mes mots-étiquettes (12 mots, surtout ceux à pratiquer)",
     groupe: "A à H", words: Object.values(ETIQUETTES).flat(), count: 12 };
 
   const plan = {
-    lundi: [T(copy(LIVRES)), T(copy(AVENT)), T(rev(SON_D)), T(rev(TEMPETE)), T(rev(GRILLE59))],
-    mardi: [T(copy(LIVRES)), T(copy(AVENT)), T(rev(SON_AU)), T(rev(NOMBRES50))],
-    mercredi: [T(copy(LIVRES)), T(copy(AVENT)), T(rev(SON_D)), T(rev(TEMPETE)), T(rev(GRILLE59))],
-    jeudi: [T(copy(LIVRES)), T(copy(AVENT)), T(rev(SON_AU)), T(rev(NOMBRES50)), T(copy(ETIQ_TOUS))],
-    vendredi: [T(copy(LIVRES)), T(copy(AVENT)), T(rev(TEMPETE)),
+    lundi: [T(copy(LIVRES)), T(copy(AVENT)), T(rev(SON_C)), T(rev(EQUIV)), T(rev(GRILLE59))],
+    mardi: [T(copy(LIVRES)), T(copy(AVENT)), T(rev(SON_K)), T(rev(TEMPETE))],
+    mercredi: [T(copy(LIVRES)), T(copy(AVENT)), T(rev(SON_QU)), T(rev(EQUIV)), T(rev(GRILLE59))],
+    jeudi: [T(copy(LIVRES)), T(copy(AVENT)), T(rev(SON_C)), T(rev(TEMPETE)), T(copy(ETIQ_TOUS))],
+    vendredi: [T(copy(LIVRES)), T(copy(AVENT)), T(rev(EQUIV)),
       T({ type: "tache", subject: "Organisation", emoji: "🎒", title: "Préparer mon sac pour lundi", instructions: "Je mets dans mon sac mes livres de bibliothèque, mon sac de lecture et ma reliure verte signée, mon cartable Maison et ma boîte à lunch." })],
     samedi: [T(copy(AVENT))],
-    dimanche: [T(copy(LIVRES)), T(copy(AVENT)), T(copy(SON_D)), T(copy(SON_AU)), T(copy(TEMPETE)),
-      T(copy(CALLI_G)), T(copy(CALLI_V)), T(copy(NOMBRES50)), T(copy(GRILLE59))],
+    dimanche: [T(copy(LIVRES)), T(copy(AVENT)), T(copy(SON_C)), T(copy(SON_K)), T(copy(SON_QU)), T(copy(TEMPETE)),
+      T(copy(CALLI_H)), T(copy(CALLI_X)), T(copy(EQUIV)), T(copy(GRILLE59))],
   };
   const library = [
-    copy(LIVRES), copy(AVENT), copy(TEMPETE), copy(GRILLE59), copy(NOMBRES50), copy(ETIQ_TOUS),
+    copy(LIVRES), copy(AVENT), copy(TEMPETE), copy(GRILLE59), copy(EQUIV), copy(ETIQ_TOUS),
+    { type: "calcul", subject: "Maths", emoji: "⚖️", title: "Les nombres de 0 à 50 : plus petit, plus grand (Numérik p. 13)", op: "comparer", min: 0, max: 50, count: 8 },
+    { type: "grille", subject: "Maths", emoji: "🔢", title: "Je reconnais les nombres de 0 à 59 (cahier blanc p. 8)", max: 59, count: 8 },
     Object.assign({ type: "quiz" }, copy(QUIZ_SOLIDES_FACES)),
     { type: "grille", subject: "Maths", emoji: "🔢", title: "Les nombres de 0 à 49 : les 5 premières rangées de la grille (cahier blanc p. 2)", max: 49, count: 8 },
     Object.assign({ type: "quiz" }, copy(QUIZ_LIGNES_FIGURES)),
@@ -152,7 +155,7 @@ function buildCharles() {
   ].concat(QUIZ_MATHS.map((q) => Object.assign({ type: "quiz" }, q)));
 
   return {
-    id: "charles", name: "Charles", grade: 1, gradeLabel: "1re année", gender: "m", sayName: "Charle", planEdition: "2026-11-30",
+    id: "charles", name: "Charles", grade: 1, gradeLabel: "1re année", gender: "m", sayName: "Charle", planEdition: "2026-12-07",
     spot: { body: "#5b8def", lunettes: "" },
     settings: copy(BASE_SETTINGS), plan, library,
     progress: { points: 0, completed: {}, weekStart: null, history: [], medals: {}, stats: {} },
@@ -160,16 +163,14 @@ function buildCharles() {
 }
 
 // ------------------------------------------------------------
-//  CLARA — 3e année (plan d'étude des semaines du 30 novembre au 11 décembre ; ici, la semaine du 30)
+//  CLARA — 3e année (plan d'étude des semaines du 30 novembre au 11 décembre ; ici, la semaine du 7)
 //  Dimanche : tout le plan. Lundi à vendredi : lecture + révisions.
-//  Évaluations : univers social le 1er, lecture le 2, angles et droites le 8,
-//  tâche complexe de maths le 9, sciences le 16.
+//  Évaluations : angles et droites le 8, tâche complexe de maths le 9 (valeur de position, décomposition,
+//  comparaison, additions de grands nombres, plan cartésien), contrôle le 11, sciences le 16.
 // ------------------------------------------------------------
 function buildClara() {
   const LECTURE = { type: "lecture", subject: "Français", emoji: "📚", title: "Lecture : 15 minutes du livre de mon choix",
     instructions: "Je lis 15 minutes dans le livre de mon choix. Je peux raconter à Spot ou à un parent ce que j'ai lu.", minutes: 15 };
-  const LECTURE_EVAL = Object.assign(copy(LECTURE), { title: "Lecture : 15 minutes (évaluation de lecture le 2 décembre)",
-    instructions: "Mercredi 2 décembre, j'ai une évaluation de lecture. Je lis 15 minutes, puis je raconte l'histoire à un parent : les personnages, le problème et la fin." });
   const voir = (v) => Object.assign(copy(v), { title: v.title + " (voir puis écrire)", mode: "voir" });
   // Liste 2.1 : 29 mots, coupée en deux
   const L21 = C3_LISTES.find((l) => l.key === "2.1");
@@ -179,34 +180,29 @@ function buildClara() {
   const ALLER = { type: "conjug", subject: "Conjugaison", emoji: "🔤", title: "Conjuguer ALLER au présent (cahier d'étude p. 28)", verbe: "aller", temps: "present" };
   const ADD = { type: "tables", subject: "Maths", emoji: "➕", title: "Additions du 0 au 10 mélangées (Tam Tam p. 59)", op: "+", table: 0, count: 15, chrono: true };
   const NOMBRES = { type: "nombres", subject: "Maths", emoji: "🔢", title: "Lecture des nombres 0 à 1000 (grille 1, page 4)", max: 1000, count: 8 };
-  const SIGNATURE_NOMBRES = { type: "tache", subject: "Maths", emoji: "✍️", title: "Lire la grille 1 (page 4) à un parent et la faire signer",
-    instructions: "Je lis à voix haute les nombres de la grille 1, de 0 à 1000 (page 4 du cartable Maison), à un parent, qui signe la page." };
-  const GRAMMAIRE = { type: "tache", subject: "Grammaire", emoji: "📖", title: "Grammaire : lire les pages 33 à 36, réviser les pages 17 à 22",
-    instructions: "Je lis uniquement les pages 33 à 36 de mon cahier de grammaire, puis je révise les pages 17 à 22." };
-  const TAMTAM = { type: "tache", subject: "Maths", emoji: "📘", title: "Lire les pages 19 à 22 des savoirs Tam Tam", instructions: "Je lis les pages 19, 20, 21 et 22 de mes savoirs Tam Tam." };
-  const US = { type: "tache", subject: "Univers social", emoji: "🌍", title: "Univers social : les unités 8 à 10 (évaluation le 1er décembre)",
-    instructions: "Mardi 1er décembre, j'ai mon évaluation d'univers social. Je révise les unités 8, 9 et 10 et je redis à un parent ce que j'ai retenu." };
-  const SCIENCES = { type: "tache", subject: "Sciences", emoji: "🔬", title: "Sciences : l'unité 4",
+  const GRAMMAIRE = { type: "tache", subject: "Grammaire", emoji: "📖", title: "Grammaire : relire les pages 33 à 36 et réviser les pages 17 à 22",
+    instructions: "Je relis les pages 33 à 36 de mon cahier de grammaire, puis je révise les pages 17 à 22." };
+  const SCIENCES = { type: "tache", subject: "Sciences", emoji: "🔬", title: "Sciences : l'unité 4 (évaluation le 16 décembre)",
     instructions: "Je révise l'unité 4, selon ce qui a été vu en classe, et j'explique à un parent ce que j'ai retenu. Évaluation le 16 décembre." };
-  const CONTROLE = { type: "tache", subject: "Organisation", emoji: "✍️", title: "Correction et signature du contrôle du 27 novembre", instructions: "Je corrige mon contrôle du 27 novembre et je le fais signer par un parent." };
   const quiz = (debut) => Object.assign({ type: "quiz" }, copy(C3_QUIZ_MATHS.find((q) => q.title.startsWith(debut))));
   const ANGLES = quiz("Quiz : les angles et les droites"), POSITION = quiz("Quiz : la valeur de position"), CARTESIEN = quiz("Quiz : le plan cartésien");
   const GRANDS = { type: "calcul", subject: "Maths", emoji: "➕", title: "Additions de grands nombres", op: "grands+", min: 100, max: 999, count: 5 };
   const COMPARER = { type: "calcul", subject: "Maths", emoji: "⚖️", title: "Comparer des nombres", op: "comparer", min: 0, max: 1000, count: 8 };
-  const eval9 = (q, sujet) => rev(q, { title: `Révision : ${sujet} (évaluation le 9 décembre)` });
+  const evalue = (q, sujet, quand) => rev(q, { title: `Révision : ${sujet} (évaluation ${quand})` });
 
   const plan = {
-    lundi: [T(copy(US)), T(copy(LECTURE)), T(voir(VOCAB_A)), T(copy(ALLER))],
-    mardi: [T(copy(LECTURE_EVAL)), T(rev(VOCAB_A)), T(rev(ADD)), T(copy(CONTROLE))],
-    mercredi: [T(copy(LECTURE)), T(voir(VOCAB_B)), T(rev(ALLER)), T(rev(NOMBRES))],
-    jeudi: [T(copy(LECTURE)), T(rev(VOCAB_B)), T(copy(SCIENCES)), T(eval9(COMPARER, "comparer des nombres"))],
-    vendredi: [T(copy(LECTURE)), T(rev(VOCAB_TOUT)), T(rev(ANGLES, { title: "Révision : les angles et les droites (évaluation le 8 décembre)" })),
-      T(eval9(GRANDS, "additions de grands nombres"))],
+    lundi: [T(copy(LECTURE)), T(evalue(ANGLES, "les angles et les droites", "demain !")), T(evalue(POSITION, "la valeur de position", "mercredi")), T(rev(VOCAB_A))],
+    mardi: [T(copy(LECTURE)), T(evalue(CARTESIEN, "le plan cartésien", "demain !")), T(evalue(GRANDS, "additions de grands nombres", "demain !")),
+      T(evalue(COMPARER, "comparer des nombres", "demain !")), T(rev(VOCAB_B))],
+    mercredi: [T(copy(LECTURE)), T(rev(ALLER)), T(rev(ADD)), T(rev(NOMBRES))],
+    jeudi: [T(copy(LECTURE)), T(rev(VOCAB_TOUT, { title: "Révision : liste 2.1, 12 mots au hasard (contrôle demain !)" })),
+      T(rev(ALLER, { title: "Révision : ALLER au présent (contrôle demain !)" })), T(copy(SCIENCES))],
+    vendredi: [T(copy(LECTURE)), T(rev(ADD)), T(rev(SCIENCES, { title: "Révision : sciences, l'unité 4 (évaluation mercredi prochain)" }))],
     samedi: [],
-    dimanche: [T(copy(LECTURE)), T(voir(VOCAB_A)), T(voir(VOCAB_B)), T(copy(ALLER)), T(copy(ADD)),
-      T(copy(NOMBRES)), T(copy(SIGNATURE_NOMBRES)), T(copy(GRAMMAIRE)), T(copy(TAMTAM)), T(copy(SCIENCES)),
-      T(rev(ANGLES, { title: "Révision : les angles et les droites (évaluation le 8 décembre)" })),
-      T(eval9(POSITION, "la valeur de position")), T(eval9(CARTESIEN, "le plan cartésien"))],
+    dimanche: [T(copy(LECTURE)), T(voir(VOCAB_TOUT)), T(copy(ALLER)), T(copy(ADD)), T(copy(NOMBRES)), T(copy(GRAMMAIRE)), T(copy(SCIENCES)),
+      T(evalue(ANGLES, "les angles et les droites", "mardi")), T(evalue(POSITION, "la valeur de position", "mercredi")),
+      T(evalue(CARTESIEN, "le plan cartésien", "mercredi")), T(evalue(GRANDS, "additions de grands nombres", "mercredi")),
+      T(evalue(COMPARER, "comparer des nombres", "mercredi"))],
   };
   const L14 = C3_LISTES.find((l) => l.key === "1.4");
   const L15 = C3_LISTES.find((l) => l.key === "1.5");
@@ -243,7 +239,7 @@ function buildClara() {
    .concat(C3_QUIZ_MATHS.map((q) => Object.assign({ type: "quiz" }, q)));
 
   return {
-    id: "clara", name: "Clara", grade: 3, gradeLabel: "3e année", gender: "f", planEdition: "2026-11-30",
+    id: "clara", name: "Clara", grade: 3, gradeLabel: "3e année", gender: "f", planEdition: "2026-12-07",
     spot: { body: "#5b8def", lunettes: "#8b5cf6" },
     settings: copy(BASE_SETTINGS), plan, library,
     progress: { points: 0, completed: {}, weekStart: null, history: [], medals: {}, stats: {} },
