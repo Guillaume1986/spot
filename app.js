@@ -21,7 +21,7 @@ const TYPE_EMOJI = { lecture: "📗", son: "🔊", tempete: "🌪️", etiquette
 const CALC_MODES = {
   "+": "Addition (a + b)", "-": "Soustraction (a − b)", plus1: "1 de plus / 1 de moins", plus2: "2 de plus / 2 de moins",
   plus10: "10 de plus / 10 de moins", doubles: "Les doubles (a + a)", manquant: "Terme manquant (a + ? = c)",
-  comparer: "Comparer (<, >, =)", groupes2: "Dénombrer par groupes de 2", x: "Multiplication (a × b)", "grands+": "Addition de grands nombres", "grands-": "Soustraction de grands nombres",
+  comparer: "Comparer (<, >, =)", groupes2: "Dénombrer par groupes de 2", equiv: "Expressions équivalentes (a + b = c + d)", x: "Multiplication (a × b)", "grands+": "Addition de grands nombres", "grands-": "Soustraction de grands nombres",
 };
 const LETTER_FONTS = 6;
 
@@ -645,6 +645,17 @@ function genCalc(t) {
           speak: `${a}, est-il plus petit, plus grand ou égal à ${b} ?`, full: `${fmtNum(a)} ${r} ${fmtNum(b)}`, fullSpoken: `${a} est ${mot} ${b}` };
         break;
       }
+      case "equiv": {
+        // Trouver l'expression qui vaut autant : 4 + 3 = 5 + 2. Les deux autres choix donnent un autre total.
+        const s = rnd(Math.max(2, min), Math.max(3, max)), x = rnd(0, s), y = s - x;
+        const autre = (t) => { const u = rnd(0, t); return `${u} + ${t - u}`; };
+        let bon = null; for (let g = 0; g < 20 && (!bon || bon === `${x} + ${y}` || bon === `${y} + ${x}`); g++) bon = autre(s);
+        if (bon === `${x} + ${y}`) bon = `${y} + ${x}`;
+        const faux = shuffle([s - 1, s + 1, s + 2, s - 2].filter((t) => t >= 0)).slice(0, 2).map(autre);
+        it = { text: `${x} + ${y}  =  ?`, answer: bon, choices: shuffle([bon].concat(faux)), consigne: "Quelle expression vaut autant ?",
+          speak: `${x} plus ${y}. Quelle expression vaut autant ?`, full: `${x} + ${y} = ${bon}`, fullSpoken: `${x} plus ${y}, c'est pareil que ${bon.replace("+", "plus")}` };
+        break;
+      }
       case "groupes2": {
         // Une fois sur deux : compter des objets rangés par 2 ; sinon, compter par bonds de 2
         if (Math.random() < 0.5) {
@@ -670,13 +681,13 @@ function exCalcul() {
   const item = ex.items[ex.step];
   let answerUI;
   if (item.choices) {
-    answerUI = `<div class="choices row-choices">${item.choices.map((c, i) => `<button data-action="choice" data-index="${i}" class="${ex.lastChoice === i ? ex.feedbackKind : ""}">${c}</button>`).join("")}</div>`;
+    answerUI = `<div class="choices row-choices${item.consigne ? " expr" : ""}">${item.choices.map((c, i) => `<button data-action="choice" data-index="${i}" class="${ex.lastChoice === i ? ex.feedbackKind : ""}">${c}</button>`).join("")}</div>`;
   } else {
     answerUI = `<form data-action="answer" class="answer-row"><input type="number" inputmode="numeric" name="answer" data-autofocus autocomplete="off"><button type="submit" class="green">Valider ✔</button></form>`;
   }
   const q = item.vertical
     ? `<div class="vertical"><div>${fmtNum(item.vertical[0])}</div><div>${item.vertical[2]} ${fmtNum(item.vertical[1])}</div><div class="bar">?</div></div>`
-    : `<div class="question${item.objets ? " objets" : ""}">${esc(item.text)}</div>${item.objets ? `<div class="hint" style="text-align:center">Combien y en a-t-il ? Compte par groupes de 2 !</div>` : ""}`;
+    : `<div class="question${item.objets ? " objets" : ""}">${esc(item.text)}</div>${item.objets ? `<div class="hint" style="text-align:center">Combien y en a-t-il ? Compte par groupes de 2 !</div>` : ""}${item.consigne ? `<div class="hint" style="text-align:center">${esc(item.consigne)}</div>` : ""}`;
   return `<div class="counter">Question ${ex.step + 1} / ${ex.items.length}</div>${q}
     <div class="actions" style="margin:0 0 8px"><button class="ghost small" data-action="say" data-text="${esc(item.speak || item.text.replace("?", "combien"))}">🔊 Écouter</button></div>
     ${answerUI}${feedbackHTML()}`;
