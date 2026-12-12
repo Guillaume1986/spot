@@ -154,14 +154,14 @@ const SONS = [
 const TEMPETE_DEFAUT = {
   rose: ["a", "e", "i", "o", "u", "y", "é", "è", "ê", "ë"],                                // voyelles
   bleu: ["l", "m", "s", "r", "f", "n", "j", "p", "b", "t", "d", "c", "k", "q", "g", "v"],  // consonnes
-  jaune: ["un", "ch", "ou", "in", "on", "an", "en", "au", "eau", "qu", "oi", "ai", "ei", "eu", "am", "em", "om", "im"],  // sons amoureux
+  jaune: ["un", "ch", "ou", "in", "on", "an", "en", "au", "eau", "qu", "oi", "ai", "ei", "eu", "gn"],  // sons amoureux
 };
 const TEMPETE_REPERES = {
   a: "ami", e: "le", i: "île", o: "olive", u: "une", y: "pyjama", é: "école", è: "mère", ê: "forêt", ë: "Noël",
   l: "lune", m: "maman", s: "soleil", r: "rat", f: "fourmi", n: "nez", j: "jaune", p: "papa", b: "bébé",
   d: "dinde", t: "tortue", c: "café", k: "koala", q: "coq", g: "gâteau", v: "vache", h: "hibou", z: "zèbre", x: "taxi", w: "wapiti",
   un: "lundi", ch: "chat", ou: "loup", in: "lapin", on: "cochon", oi: "poisson", au: "bateau", eau: "bateau",
-  an: "maman", en: "enfant", ai: "maison", ei: "reine", eu: "feu", qu: "quatre", am: "jambe", em: "temps", om: "bombe", im: "impossible",
+  an: "maman", en: "enfant", ai: "maison", ei: "reine", eu: "feu", gn: "montagne", qu: "quatre", am: "jambe", em: "temps", om: "bombe", im: "impossible",
 };
 
 // ---------- Mots-étiquettes (page 1 du cahier) ----------
