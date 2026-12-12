@@ -218,6 +218,19 @@ const C3_QUIZ_GRAMMAIRE = [
 
 // ---------- Quiz de maths (savoirs Tam Tam) ----------
 const C3_QUIZ_MATHS = [
+  { title: "Quiz : les polygones, convexes et non convexes", subject: "Maths", emoji: "⬟", questions: [
+    { q: "Un polygone est une figure fermée formée de…", choices: ["lignes droites (segments)", "lignes courbes", "lignes droites et courbes"], answer: 0 },
+    { img: "●", q: "Le cercle est-il un polygone ?", choices: ["oui", "non"], answer: 1 },
+    { img: "▲", q: "Ce polygone a combien de côtés ?", choices: ["3", "4", "5"], answer: 0 },
+    { q: "Un polygone à 4 côtés s'appelle un…", choices: ["quadrilatère", "triangle", "pentagone"], answer: 0 },
+    { img: "⬟", q: "Un polygone à 5 côtés s'appelle un…", choices: ["pentagone", "hexagone", "octogone"], answer: 0 },
+    { img: "⬢", q: "Un polygone à 6 côtés s'appelle un…", choices: ["pentagone", "hexagone", "quadrilatère"], answer: 1 },
+    { q: "Un polygone à 8 côtés s'appelle un…", choices: ["hexagone", "octogone", "décagone"], answer: 1 },
+    { img: "■", q: "Ce carré est un polygone…", choices: ["convexe", "non convexe"], answer: 0 },
+    { img: "★", q: "Cette étoile est un polygone…", choices: ["convexe", "non convexe"], answer: 1 },
+    { q: "Un polygone non convexe a au moins…", choices: ["un angle rentrant (un « creux »)", "quatre côtés égaux", "un côté courbe"], answer: 0 },
+    { q: "Un polygone convexe…", choices: ["n'a aucun creux", "a au moins un creux"], answer: 0 },
+  ] },
   { title: "Quiz : les angles et les droites", subject: "Maths", emoji: "📐", questions: [
     { img: "∟", q: "Cet angle est…", choices: ["droit", "aigu", "obtus"], answer: 0 },
     { q: "Un angle plus petit qu'un angle droit est…", choices: ["obtus", "aigu", "droit"], answer: 1 },
