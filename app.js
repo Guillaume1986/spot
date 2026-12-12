@@ -21,7 +21,7 @@ const TYPE_EMOJI = { lecture: "📗", son: "🔊", tempete: "🌪️", etiquette
 const CALC_MODES = {
   "+": "Addition (a + b)", "-": "Soustraction (a − b)", plus1: "1 de plus / 1 de moins", plus2: "2 de plus / 2 de moins",
   plus10: "10 de plus / 10 de moins", doubles: "Les doubles (a + a)", manquant: "Terme manquant (a + ? = c)",
-  comparer: "Comparer (<, >, =)", groupes2: "Dénombrer par groupes de 2", equiv: "Expressions équivalentes (a + b = c + d)", x: "Multiplication (a × b)", "grands+": "Addition de grands nombres", "grands-": "Soustraction de grands nombres",
+  comparer: "Comparer (<, >, =)", groupes2: "Dénombrer par groupes de 2", groupes10: "Les groupes de 10 (dizaines et unités)", equiv: "Expressions équivalentes (a + b = c + d)", x: "Multiplication (a × b)", "grands+": "Addition de grands nombres", "grands-": "Soustraction de grands nombres",
 };
 const LETTER_FONTS = 6;
 
@@ -656,6 +656,18 @@ function genCalc(t) {
           speak: `${x} plus ${y}. Quelle expression vaut autant ?`, full: `${x} + ${y} = ${bon}`, fullSpoken: `${x} plus ${y}, c'est pareil que ${bon.replace("+", "plus")}` };
         break;
       }
+      case "groupes10": {
+        // Une fois sur deux : compter des objets rangés par 10 (une rangée = 10) ; sinon, dizaines et unités
+        const n = rnd(Math.max(11, min), Math.max(12, max)), d = Math.floor(n / 10), u = n % 10;
+        if (Math.random() < 0.5) {
+          const obj = pick(["🍎", "⭐", "🐞", "🍪", "🎈", "🐟"]);
+          const rangs = Array.from({ length: d }, () => obj.repeat(10)).concat(u ? [obj.repeat(u)] : []);
+          it = { text: rangs.join("\n"), answer: n, dizaines: true, consigne: "Combien y en a-t-il ? Chaque rangée complète contient 10 !", speak: "Combien y en a-t-il ? Compte par groupes de 10." };
+        } else {
+          it = { text: `${d} dizaine${d > 1 ? "s" : ""} et ${u} unité${u > 1 ? "s" : ""} = ?`, answer: n, speak: `${d} dizaine${d > 1 ? "s" : ""} et ${u} unité${u > 1 ? "s" : ""}, ça fait combien ?` };
+        }
+        break;
+      }
       case "groupes2": {
         // Une fois sur deux : compter des objets rangés par 2 ; sinon, compter par bonds de 2
         if (Math.random() < 0.5) {
@@ -687,7 +699,7 @@ function exCalcul() {
   }
   const q = item.vertical
     ? `<div class="vertical"><div>${fmtNum(item.vertical[0])}</div><div>${item.vertical[2]} ${fmtNum(item.vertical[1])}</div><div class="bar">?</div></div>`
-    : `<div class="question${item.objets ? " objets" : ""}">${esc(item.text)}</div>${item.objets ? `<div class="hint" style="text-align:center">Combien y en a-t-il ? Compte par groupes de 2 !</div>` : ""}${item.consigne ? `<div class="hint" style="text-align:center">${esc(item.consigne)}</div>` : ""}`;
+    : `<div class="question${item.objets ? " objets" : ""}${item.dizaines ? " dizaines" : ""}">${esc(item.text)}</div>${item.objets ? `<div class="hint" style="text-align:center">Combien y en a-t-il ? Compte par groupes de 2 !</div>` : ""}${item.consigne ? `<div class="hint" style="text-align:center">${esc(item.consigne)}</div>` : ""}`;
   return `<div class="counter">Question ${ex.step + 1} / ${ex.items.length}</div>${q}
     <div class="actions" style="margin:0 0 8px"><button class="ghost small" data-action="say" data-text="${esc(item.speak || item.text.replace("?", "combien"))}">🔊 Écouter</button></div>
     ${answerUI}${feedbackHTML()}`;
@@ -700,7 +712,8 @@ function nextCalcul() { ex.step++; if (ex.step >= ex.items.length) finishTask();
 function startTables(t) {
   const n = Number(t.table), count = Number(t.count || 12);
   const items = [];
-  const tablesPool = n === 0 ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] : [n];
+  // t.tables : plusieurs tables précises (ex. [0, 1] pour « × 0 et × 1 ») ; table 0 seule = additions 1 à 10 mélangées
+  const tablesPool = Array.isArray(t.tables) && t.tables.length ? t.tables : n === 0 ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] : [n];
   let guard = 0;
   while (items.length < count && guard++ < 800) {
     const k = pick(tablesPool), a = rnd(0, 10);
@@ -1291,7 +1304,7 @@ function readForm(form) {
   return d;
 }
 const KEEP = { lecture: ["instructions", "minutes"], tache: ["instructions"], son: ["son"], tempete: ["rose", "bleu", "jaune"], etiquettes: ["groupe", "words", "count"],
-  calligraphie: ["lettre"], mots: ["bloc", "liste", "words", "mode", "count"], grille: ["max", "count"], spatial: ["count"], tables: ["op", "table", "count", "chrono"],
+  calligraphie: ["lettre"], mots: ["bloc", "liste", "words", "mode", "count"], grille: ["max", "count"], spatial: ["count"], tables: ["op", "table", "tables", "count", "chrono"],
   nombres: ["max", "count"], conjug: ["verbe", "temps"], calcul: ["op", "min", "max", "count"], quiz: ["questions"] };
 function cleanTask(d, grade) {
   const out = { id: d.id, type: d.type, title: d.title || autoTitle(d, grade), subject: d.subject, emoji: d.emoji || TYPE_EMOJI[d.type] };
